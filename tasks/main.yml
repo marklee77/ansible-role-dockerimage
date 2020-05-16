@@ -1,0 +1,53 @@
+---
+- name: ensure {{ dockerimage_name }}:{{ dockerimage_tag }} is built locally
+  delegate_to: localhost
+  connection: local
+  become: false
+  run_once: true
+  docker_image:
+    name: "{{ dockerimage_name }}:{{ dockerimage_tag }}"
+    source: build
+    build:
+      args: "{{ dockerimage_build_args }}"
+      dockerfile: "{{ dockerimage_build_dockerfile }}"
+      path: "{{ dockerimage_build_path }}"
+      rm: false
+      pull: "{{ dockerimage_build_pull }}"
+
+- name: ensure {{ dockerimage_name }}:{{ dockerimage_tag }} is archived to tar file
+  delegate_to: localhost
+  connection: local
+  become: false
+  run_once: true
+  docker_image:
+    name: "{{ dockerimage_name }}:{{ dockerimage_tag }}"
+    source: local
+    archive_path: "{{ dockerimage_archive_path }}"
+  changed_when: false
+  when: "{{ dockerimage_upload }}"
+
+- name: ensure /var/cache/dockerimage directory exists
+  file:
+    path: /var/cache/dockerimage
+    owner: root
+    group: root
+    mode: '0700'
+    state: directory
+  when: "{{ dockerimage_upload }}"
+
+- name: ensure {{ dockerimage_archive_path|basename }} is up to date
+  copy:
+    dest: /var/cache/dockerimage/{{ dockerimage_archive_path|basename }}
+    src: "{{ dockerimage_archive_path }}"
+    owner: root
+    group: root
+    mode: '0600'
+    force: true
+  when: "{{ dockerimage_upload }}"
+
+- name: ensure {{ dockerimage_name }}:{{ dockerimage_tag }} is loaded
+  docker_image:
+    name: "{{ dockerimage_name }}:{{ dockerimage_tag }}"
+    source: load
+    load_path: /var/cache/dockerimage/{{ dockerimage_archive_path|basename }}
+  when: "{{ dockerimage_upload }}"

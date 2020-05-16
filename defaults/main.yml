@@ -1,0 +1,12 @@
+---
+dockerimage_name: ''
+dockerimage_tag: latest
+
+dockerimage_build_args: {}
+dockerimage_build_dockerfile: Dockerfile
+dockerimage_build_path: '{{ playbook_dir }}/docker/{{ dockerimage_name }}'
+dockerimage_build_pull : true
+
+dockerimage_upload: true
+
+dockerimage_archive_path: '{{ dockerimage_build_path }}.tar'
