@@ -7,6 +7,7 @@
   docker_image:
     name: "{{ dockerimage_name }}:{{ dockerimage_tag }}"
     source: build
+    force_source: true
     build:
       args: "{{ dockerimage_build_args }}"
       dockerfile: "{{ dockerimage_build_dockerfile }}"
@@ -49,5 +50,6 @@
   docker_image:
     name: "{{ dockerimage_name }}:{{ dockerimage_tag }}"
     source: load
+    force_source: true
     load_path: /var/cache/dockerimage/{{ dockerimage_archive_path|basename }}
   when: dockerimage_upload
