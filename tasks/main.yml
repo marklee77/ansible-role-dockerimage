@@ -15,6 +15,17 @@
       rm: false
       pull: "{{ dockerimage_build_pull }}"
 
+- name: ensure local cache directory exists
+  delegate_to: localhost
+  connection: local
+  become: false
+  run_once: true
+  file:
+    path: "{{ dockerimage_archive_dir }}"
+    mode: '0600'
+    state: directory
+  when: dockerimage_upload
+
 - name: ensure {{ dockerimage_name }}:{{ dockerimage_tag }} is archived to tar file
   delegate_to: localhost
   connection: local
