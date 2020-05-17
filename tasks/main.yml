@@ -22,7 +22,7 @@
   run_once: true
   file:
     path: "{{ dockerimage_archive_dir }}"
-    mode: '0600'
+    mode: '0700'
     state: directory
   when: dockerimage_upload
 
