@@ -9,4 +9,5 @@ dockerimage_build_pull : true
 
 dockerimage_upload: true
 
-dockerimage_archive_path: '{{ dockerimage_build_path }}.tar'
+dockerimage_archive_dir: '{{ playbook_dir }}/cache'
+dockerimage_archive_file: '{{ dockerimage_name }}.tar'

@@ -23,7 +23,7 @@
   docker_image:
     name: "{{ dockerimage_name }}:{{ dockerimage_tag }}"
     source: local
-    archive_path: "{{ dockerimage_archive_path }}"
+    archive_path: "{{ dockerimage_archive_dir }}/{{ dockerimage_archive_file }}"
   changed_when: false
   when: dockerimage_upload
 
@@ -36,10 +36,10 @@
     state: directory
   when: dockerimage_upload
 
-- name: ensure {{ dockerimage_archive_path|basename }} is up to date
+- name: ensure {{ dockerimage_archive_file }} is up to date
   copy:
-    dest: /var/cache/dockerimage/{{ dockerimage_archive_path|basename }}
-    src: "{{ dockerimage_archive_path }}"
+    dest: /var/cache/dockerimage/{{ dockerimage_archive_file }}
+    src: "{{ dockerimage_archive_dir }}/{{ dockerimage_archive_file }}"
     owner: root
     group: root
     mode: '0600'
@@ -51,5 +51,5 @@
     name: "{{ dockerimage_name }}:{{ dockerimage_tag }}"
     source: load
     force_source: true
-    load_path: /var/cache/dockerimage/{{ dockerimage_archive_path|basename }}
+    load_path: /var/cache/dockerimage/{{ dockerimage_archive_file }}
   when: dockerimage_upload
