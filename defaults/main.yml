@@ -4,10 +4,11 @@ dockerimage_tag: latest
 
 dockerimage_build_args: {}
 dockerimage_build_dockerfile: Dockerfile
-dockerimage_build_path: '{{ playbook_dir }}/docker/{{ dockerimage_name }}'
+dockerimage_build_root: "{{ playbook_dir }}/docker"
+dockerimage_build_path: "{{ dockerimage_name }}"
 dockerimage_build_pull : true
 
 dockerimage_upload: true
 
-dockerimage_archive_dir: '{{ playbook_dir }}/.cache'
-dockerimage_archive_file: '{{ dockerimage_name }}.tar'
+dockerimage_archive_dir: "{{ playbook_dir }}/.cache"
+dockerimage_archive_file: "{{ dockerimage_name }}.tar"

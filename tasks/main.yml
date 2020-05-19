@@ -11,7 +11,7 @@
     build:
       args: "{{ dockerimage_build_args }}"
       dockerfile: "{{ dockerimage_build_dockerfile }}"
-      path: "{{ dockerimage_build_path }}"
+      path: "{{ dockerimage_build_root }}/{{ dockerimage_build_path }}"
       rm: false
       pull: "{{ dockerimage_build_pull }}"
 
@@ -56,6 +56,7 @@
     mode: '0600'
     force: true
   when: dockerimage_upload
+  changed_when: false
 
 - name: ensure {{ dockerimage_name }}:{{ dockerimage_tag }} is loaded
   docker_image:
