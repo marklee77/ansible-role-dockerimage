@@ -1,4 +1,4 @@
 ---
-- include: dockerimage.yml
+- include_tasks: dockerimage.yml
   tags:
     - dockerimage
